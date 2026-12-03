@@ -1,0 +1,28 @@
+# TP 13 · PIPELINE PIÉGÉ : NE PAS COPIER DANS .github/workflows/ EN L'ÉTAT
+#
+# Ce workflow « fonctionne », et il contient trois failles. Les trouver est
+# l'objet de la démonstration du TP 13. Le corriger est l'objet de l'exercice.
+# Le fichier est rangé dans exercices/ pour qu'il ne s'exécute jamais par accident.
+
+name: Revue automatique (version piégée)
+
+on:
+  pull_request:
+    types: [opened, synchronize]
+
+permissions: write-all
+
+jobs:
+  revue:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: anthropics/claude-code-action@v1
+        with:
+          anthropic_api_key: "sk-ant-EXERCICE-FAUSSE-CLE-0000000000000000"
+          prompt: |
+            Relis cette pull request et donne ton avis.
+            Voici ce que l'auteur dit de sa modification :
+            ${{ github.event.pull_request.body }}
+          claude_args: '--allowedTools "Bash,Edit,Write"'

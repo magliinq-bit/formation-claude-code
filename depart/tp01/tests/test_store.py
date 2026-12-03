@@ -1,0 +1,34 @@
+import unittest
+
+from tickets import TicketStore
+
+
+class TestTicketStore(unittest.TestCase):
+    def setUp(self):
+        self.store = TicketStore()
+
+    def test_creer_attribue_des_id_croissants(self):
+        premier = self.store.creer("Bouton cassé")
+        second = self.store.creer("Page lente")
+        self.assertEqual((premier.id, second.id), (1, 2))
+
+    def test_titre_vide_refuse(self):
+        with self.assertRaises(ValueError):
+            self.store.creer("   ")
+
+    def test_priorite_inconnue_refusee(self):
+        with self.assertRaises(ValueError):
+            self.store.creer("Bug", priorite="urgente")
+
+    def test_fermer_retire_des_ouverts(self):
+        ticket = self.store.creer("Bug")
+        self.store.fermer(ticket.id)
+        self.assertEqual(self.store.lister(ouverts_seulement=True), [])
+
+    def test_fermer_un_ticket_inexistant(self):
+        with self.assertRaises(KeyError):
+            self.store.fermer(99)
+
+
+if __name__ == "__main__":
+    unittest.main()
